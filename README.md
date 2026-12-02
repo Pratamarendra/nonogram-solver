@@ -14,10 +14,11 @@ One program, Node 22, no dependencies, no network, no clock reads — the search
 2. **Root probing** — each unknown cell tried both ways on small cores; a value that contradicts is ruled out, cells both trials agree on are set.
 3. **Belief Propagation** — damped message passing over rows/columns (weighted forward-backward line DP with cavity messages) to rank the most likely cell.
 4. **Greedy + chronological backtracking** — fix the highest-belief cell, propagate, and backtrack (flipping each fix) on contradiction; messages cold-restart after a backtrack.
+5. **Hybrid DFS rescue** — if greedy fails, a depth-first search takes over: BP-guided cell branching, then whole-line pattern branching (patterns enumerated by exact DP, ordered by BP agreement) once the grid is constrained enough. This is what cracks greedy-resistant puzzles like `i008`.
 
 ## Practice score
 
-**900,000** (9 of 10 practice puzzles solved; only `i008` unsolved), in ~16 seconds of the 60-second wall — far above the house line-guess baseline of 200,000 (2 of 10 solved).
+**1,000,000** (10 of 10 practice puzzles solved), in ~26 seconds of the 60-second wall per execution — far above the house line-guess baseline of 200,000 (2 of 10 solved). Anti-overfit on fresh kit-generated sets: 900,000–1,000,000.
 
 ## Run
 
